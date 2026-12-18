@@ -1,0 +1,534 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRILL HOUSE | اطلب أونلاين</title>
+
+<style>
+:root {
+  --gold: #d6a84b;
+  --gold-hover: #e5bb63;
+  --dark: #111;
+  --card: #1c1c1c;
+  --muted: #aaa;
+  --green: #2ecc71;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--dark);
+  color: white;
+  font-family: Arial, sans-serif;
+  padding-bottom: 40px;
+}
+header {
+  background: #080808;
+  padding: 16px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #333;
+}
+.logo { color: var(--gold); font-size: 22px; font-weight: bold; letter-spacing: 0.5px; }
+.cart-btn, button {
+  background: var(--gold);
+  color: #111;
+  border: 0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+button:hover { background: var(--gold-hover); }
+.hero {
+  padding: 60px 20px;
+  text-align: center;
+  background: linear-gradient(#000a, #000c),
+  url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1200') center/cover;
+}
+.hero h1 { font-size: 36px; margin: 0 0 12px; }
+.hero h1 span { color: var(--gold); }
+.hero p { color: #eee; margin-bottom: 20px; }
+.section { padding: 22px 5%; max-width: 1100px; margin: auto; }
+
+/* بانر العرض والعداد */
+.offer {
+  background: linear-gradient(135deg, #282116, #1a1610);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.offer h2 { color: var(--gold); margin: 0 0 8px; font-size: 20px; }
+.offer p { margin: 0 0 10px; font-size: 14px; color: #f0f0f0; }
+#countdown { font-size: 20px; font-weight: bold; color: #fff; margin-bottom: 6px; }
+
+/* شريط تقدم الهدية */
+.gift-bar-wrap {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+}
+.gift-text { font-size: 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.gift-text.unlocked { color: var(--green); font-weight: bold; }
+.progress-bg { background: #333; height: 8px; border-radius: 10px; overflow: hidden; }
+.progress-fill { background: var(--gold); height: 100%; width: 0%; transition: width 0.3s ease, background 0.3s ease; }
+.progress-fill.unlocked { background: var(--green); }
+
+.search {
+  width: 100%;
+  padding: 13px;
+  background: #222;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 9px;
+  margin: 12px 0;
+  font-size: 15px;
+}
+.categories {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 0 16px;
+}
+.categories button {
+  white-space: nowrap;
+  background: #292929;
+  color: white;
+}
+.categories button.active { background: var(--gold); color: black; }
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 14px;
+}
+.product {
+  background: var(--card);
+  border: 1px solid #333;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.product img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  background: #333;
+}
+.product-info { padding: 12px; display: flex; flex-direction: column; flex: 1; }
+.product h3 { margin: 0 0 6px; font-size: 16px; }
+.product p { color: var(--muted); font-size: 12px; min-height: 30px; margin: 0 0 10px; }
+.price { color: var(--gold); font-weight: bold; margin-bottom: 10px; margin-top: auto; }
+.product button { width: 100%; padding: 9px; }
+
+/* السلة */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 25px;
+}
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #333;
+  padding: 12px 0;
+}
+.gift-item {
+  background: rgba(46, 204, 113, 0.1);
+  border: 1px dashed var(--green);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+}
+.qty button { padding: 5px 11px; margin: 0 2px; }
+.summary-row { display: flex; justify-content: space-between; margin: 8px 0; font-size: 15px; color: #ddd; }
+.total { color: var(--gold); font-size: 20px; font-weight: bold; border-top: 1px solid #444; padding-top: 10px; }
+
+input, textarea, select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  background: #111;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 8px;
+  font-size: 14px;
+}
+textarea { min-height: 75px; resize: vertical; }
+.submit { width: 100%; margin-top: 10px; padding: 14px; font-size: 16px; background: #25D366; color: #fff; }
+.submit:hover { background: #1ebe5b; }
+
+/* إشعار الإضافة */
+#toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--green);
+  color: #000;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 14px;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+#toast.show { opacity: 1; }
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #888;
+  border-top: 1px solid #333;
+  margin-top: 30px;
+  font-size: 14px;
+}
+.hidden { display: none; }
+@media(max-width:450px) {
+  .hero h1 { font-size: 28px; }
+  .section { padding: 16px 4%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">GRILL HOUSE</div>
+  <button class="cart-btn" onclick="showCart()">
+    السلة 🛒 <span id="cartCount">0</span>
+  </button>
+</header>
+
+<section class="hero">
+  <h1>طعم يخلّيك <span>ترجع تاني</span></h1>
+  <p>كل أكلك المفضل في مكان واحد</p>
+  <button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+    اكتشف المنيو
+  </button>
+</section>
+
+<main class="section">
+
+  <div class="offer">
+    <h2>🔥 عرض خاص لفترة محدودة</h2>
+    <p>اطلب وجبتين (شاورما / برجر / فراخ / بيتزا / وجبات) واحصل على <strong>شيبسي + بيبسي هدية!</strong></p>
+    <div id="countdown">جاري تحميل العداد...</div>
+    <small>انتهاء العرض: 31 ديسمبر 2026</small>
+  </div>
+
+  <!-- شريط تقدم الهدية -->
+  <div class="gift-bar-wrap">
+    <div class="gift-text" id="giftStatusText">
+      <span>🎁 اطلب وجبتين للحصول على بيبسي + شيبسي مجاناً</span>
+      <span id="giftCounter">0/2</span>
+    </div>
+    <div class="progress-bg">
+      <div class="progress-fill" id="giftProgress"></div>
+    </div>
+  </div>
+
+  <h2 id="menu">قائمة الطعام</h2>
+  <input class="search" id="search" placeholder="ابحث عن وجبتك المفضلة..." oninput="renderProducts()">
+
+  <div class="categories" id="categories"></div>
+  <div class="products" id="products"></div>
+
+  <section class="panel hidden" id="cart">
+    <h2>سلة المشتريات</h2>
+    <div id="cartItems"></div>
+    <div id="giftBox"></div>
+
+    <div class="summary-row">
+      <span>المجموع الفرعي:</span>
+      <span><span id="subtotal">0</span> جنيه</span>
+    </div>
+    <div class="summary-row">
+      <span>رسوم التوصيل:</span>
+      <span><span id="deliveryFee">0</span> جنيه</span>
+    </div>
+    <p class="total summary-row">
+      <span>الإجمالي النهائي:</span>
+      <span><span id="total">0</span> جنيه</span>
+    </p>
+
+    <h3>بيانات العميل</h3>
+    <form id="orderForm">
+      <input id="customerName" placeholder="الاسم بالكامل" required>
+      <input id="phone" type="tel" placeholder="رقم الهاتف" required>
+      <select id="governorate" required>
+        <option value="">اختر المحافظة</option>
+        <option>القاهرة</option>
+        <option>الجيزة</option>
+        <option>القليوبية</option>
+        <option>الإسكندرية</option>
+        <option>أخرى</option>
+      </select>
+      <input id="area" placeholder="المنطقة" required>
+      <textarea id="address" placeholder="العنوان بالتفصيل" required></textarea>
+      <textarea id="notes" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+      <button class="submit" type="submit">تأكيد الطلب عبر واتساب 💬</button>
+    </form>
+  </section>
+
+</main>
+
+<div id="toast">تمت الإضافة للسلة!</div>
+
+<footer>
+  GRILL HOUSE © 2026
+  <p>جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+// === إعدادات المطعم (عدّل هنا بسهولة لأي عميل جديد) ===
+const CONFIG = {
+  restaurantName: "GRILL HOUSE",
+  whatsappNumber: "201000000000", // رقم واتساب المطعم بصيغة دولية بدون +
+  deliveryFee: 25,                // سعر التوصيل بالجنيه
+  giftThreshold: 2,               // عدد الوجبات المطلوبة للهدية
+  giftName: "بيبسي + شيبسي هدية",
+  qualifyingCategories: ["شاورما", "برجر", "فراخ", "بيتزا", "وجبات"] // الأقسام اللي بتتحسب للهدية
+};
+
+const products = [
+  {id:1,name:"شاورما فراخ",cat:"شاورما",price:85,desc:"شاورما فراخ بتتبيلة مميزة",img:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=500"},
+  {id:2,name:"شاورما لحمة",cat:"شاورما",price:100,desc:"شرائح لحمة مع الصوص",img:"https://images.unsplash.com/photo-1561651823-34feb02250e4?w=500"},
+  {id:3,name:"برجر كلاسيك",cat:"برجر",price:110,desc:"برجر لحم وخضروات وصوص",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500"},
+  {id:4,name:"تشيز برجر",cat:"برجر",price:125,desc:"برجر بالجبنة الذائبة",img:"https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=500"},
+  {id:5,name:"كريسبي",cat:"فراخ",price:120,desc:"قطع فراخ مقرمشة",img:"https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=500"},
+  {id:6,name:"وجبة فراخ",cat:"فراخ",price:160,desc:"وجبة فراخ مع البطاطس",img:"https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=500"},
+  {id:7,name:"بيتزا مارجريتا",cat:"بيتزا",price:130,desc:"جبنة وموزاريلا وصوص",img:"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=500"},
+  {id:8,name:"بيتزا فراخ",cat:"بيتزا",price:165,desc:"فراخ وجبنة وخضروات",img:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500"},
+  {id:9,name:"وجبة كومبو",cat:"وجبات",price:190,desc:"وجبة متنوعة ومشبعة",img:"https://images.unsplash.com/photo-1559847844-5315695dadae?w=500"},
+  {id:10,name:"بطاطس",cat:"مقبلات",price:35,desc:"بطاطس مقلية",img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500"},
+  {id:11,name:"حلقات بصل",cat:"مقبلات",price:45,desc:"حلقات بصل مقرمشة",img:"https://images.unsplash.com/photo-1639024471283-03518883512d?w=500"},
+  {id:12,name:"كولا",cat:"مشروبات",price:25,desc:"مشروب غازي",img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=500"},
+  {id:13,name:"مياه",cat:"مشروبات",price:10,desc:"زجاجة مياه",img:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=500"},
+  {id:14,name:"جبنة إضافية",cat:"إضافات",price:20,desc:"إضافة جبنة",img:"https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=500"}
+];
+
+const categories = ["الكل","شاورما","برجر","فراخ","بيتزا","وجبات","مقبلات","مشروبات","إضافات"];
+let activeCategory = "الكل";
+let cart = [];
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+function renderCategories() {
+  document.getElementById("categories").innerHTML = categories.map(c =>
+    `<button class="${c===activeCategory?'active':''}" onclick="setCategory('${c}')">${c}</button>`
+  ).join("");
+}
+
+function setCategory(cat) {
+  activeCategory = cat;
+  renderCategories();
+  renderProducts();
+}
+
+function renderProducts() {
+  const term = document.getElementById("search").value.trim().toLowerCase();
+  const filtered = products.filter(p =>
+    (activeCategory==="الكل" || p.cat===activeCategory) &&
+    (p.name.toLowerCase().includes(term) || p.desc.toLowerCase().includes(term))
+  );
+
+  document.getElementById("products").innerHTML = filtered.length
+    ? filtered.map(p => `
+      <article class="product">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <div class="product-info">
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <div class="price">${p.price} جنيه</div>
+          <button onclick="addToCart(${p.id})">أضف للسلة</button>
+        </div>
+      </article>
+    `).join("")
+    : "<p>لا توجد منتجات مطابقة للبحث.</p>";
+}
+
+function addToCart(id) {
+  const p = products.find(i => i.id === id);
+  const item = cart.find(i => i.id === id);
+  if(item) item.qty++;
+  else cart.push({id, qty: 1});
+  updateCart();
+  showToast(`تمت إضافة "${p.name}" للسلة`);
+}
+
+function changeQty(id, amount) {
+  const item = cart.find(i => i.id === id);
+  if(!item) return;
+  item.qty += amount;
+  if(item.qty <= 0) cart = cart.filter(i => i.id !== id);
+  updateCart();
+}
+
+function getQualifyingCount() {
+  return cart.reduce((sum, i) => {
+    const p = products.find(prod => prod.id === i.id);
+    return CONFIG.qualifyingCategories.includes(p.cat) ? sum + i.qty : sum;
+  }, 0);
+}
+
+function updateCart() {
+  const count = cart.reduce((sum,i)=>sum+i.qty,0);
+  const subtotal = cart.reduce((sum,i)=>sum+i.qty*products.find(p=>p.id===i.id).price,0);
+  const delivery = cart.length > 0 ? CONFIG.deliveryFee : 0;
+  const total = subtotal + delivery;
+
+  const qCount = getQualifyingCount();
+  const hasGift = qCount >= CONFIG.giftThreshold;
+
+  // تحديث شريط الهدية
+  const progress = Math.min((qCount / CONFIG.giftThreshold) * 100, 100);
+  const progressEl = document.getElementById("giftProgress");
+  const statusText = document.getElementById("giftStatusText");
+  document.getElementById("giftCounter").textContent = `${Math.min(qCount, CONFIG.giftThreshold)}/${CONFIG.giftThreshold}`;
+  progressEl.style.width = progress + "%";
+
+  if(hasGift) {
+    progressEl.classList.add("unlocked");
+    statusText.classList.add("unlocked");
+    statusText.firstElementChild.textContent = `🎉 مبروك! حصلت على ${CONFIG.giftName} مجاناً`;
+  } else {
+    progressEl.classList.remove("unlocked");
+    statusText.classList.remove("unlocked");
+    const left = CONFIG.giftThreshold - qCount;
+    statusText.firstElementChild.textContent = `🎁 باقي لك ${left} وجبة للحصول على ${CONFIG.giftName}`;
+  }
+
+  // تحديث أرقام السلة
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("subtotal").textContent = subtotal;
+  document.getElementById("deliveryFee").textContent = delivery;
+  document.getElementById("total").textContent = total;
+
+  document.getElementById("cartItems").innerHTML = cart.length
+    ? cart.map(i => {
+      const p = products.find(prod=>prod.id===i.id);
+      return `<div class="cart-item">
+        <div><strong>${p.name}</strong><br><small style="color:#aaa">${p.price} × ${i.qty} = ${p.price * i.qty} جنيه</small></div>
+        <div class="qty">
+          <button onclick="changeQty(${p.id},1)">+</button>
+          ${i.qty}
+          <button onclick="changeQty(${p.id},-1)">-</button>
+        </div>
+      </div>`;
+    }).join("")
+    : "<p style='color:#aaa'>السلة فارغة حالياً.</p>";
+
+  // إظهار الهدية داخل السلة
+  document.getElementById("giftBox").innerHTML = hasGift
+    ? `<div class="gift-item"><span>🎁 ${CONFIG.giftName}</span><span>0 جنيه (مجاناً)</span></div>`
+    : "";
+}
+
+function showCart() {
+  const box = document.getElementById("cart");
+  box.classList.toggle("hidden");
+  if(!box.classList.contains("hidden")) {
+    box.scrollIntoView({behavior:"smooth"});
+  }
+}
+
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  if(cart.length === 0) {
+    alert("أضف منتجات للسلة أولاً");
+    return;
+  }
+
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const governorate = document.getElementById("governorate").value;
+  const area = document.getElementById("area").value.trim();
+  const address = document.getElementById("address").value.trim();
+  const notes = document.getElementById("notes").value.trim();
+
+  const subtotal = cart.reduce((sum,i)=>sum+i.qty*products.find(p=>p.id===i.id).price,0);
+  const delivery = CONFIG.deliveryFee;
+  const total = subtotal + delivery;
+  const hasGift = getQualifyingCount() >= CONFIG.giftThreshold;
+
+  const lines = cart.map(i => {
+    const p = products.find(prod=>prod.id===i.id);
+    return `- ${p.name} × ${i.qty} = ${p.price*i.qty} جنيه`;
+  }).join("\n");
+
+  const giftLine = hasGift ? `\n🎁 الهدية: ${CONFIG.giftName} (0 جنيه)` : "";
+
+  const message =
+`طلب جديد من ${CONFIG.restaurantName}
+━━━━━━━━━━━━━━
+الاسم: ${name}
+رقم الهاتف: ${phone}
+المحافظة: ${governorate}
+المنطقة: ${area}
+العنوان: ${address}
+━━━━━━━━━━━━━━
+الطلبات:
+${lines}${giftLine}
+━━━━━━━━━━━━━━
+المجموع الفرعي: ${subtotal} جنيه
+رسوم التوصيل: ${delivery} جنيه
+الإجمالي النهائي: ${total} جنيه
+ملاحظات: ${notes || "لا يوجد"}`;
+
+  window.open("https://wa.me/"+CONFIG.whatsappNumber+"?text="+encodeURIComponent(message),"_blank");
+});
+
+const endDate = new Date("2026-12-31T23:59:59").getTime();
+
+function updateCountdown() {
+  const distance = endDate - Date.now();
+  const el = document.getElementById("countdown");
+  if(distance <= 0) {
+    el.textContent = "انتهى العرض";
+    return;
+  }
+  const days = Math.floor(distance/(1000*60*60*24));
+  const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+  const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+  const seconds = Math.floor((distance%(1000*60))/1000);
+  el.textContent = `${days} يوم | ${hours} ساعة | ${minutes} دقيقة | ${seconds} ثانية`;
+}
+
+renderCategories();
+renderProducts();
+updateCart();
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+
+</body>
+</html>
+
